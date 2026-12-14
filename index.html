@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yamuna Cold Drinks, Gadchiroli — Soda, Shake aur Fresh Juice</title>
+<meta name="description" content="Yamuna Cold Drinks, Gadchiroli — lemon soda, thick milkshake aur fresh juice. Ghar baithe WhatsApp par order.">
+<meta name="theme-color" content="#083344">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23083344'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23f6c453' text-anchor='middle'%3EYC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&amp;family=Tiro+Devanagari+Hindi&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  :root{
+    --ink:#083344; --ink2:#031a23; --paper:#f2fbfd; --paper2:#e0f2f7;
+    --gold:#f6c453; --accent:#0e7490; --accent2:#67d3e8;
+    --text:#082f3b; --muted:#5b7c86;
+    --head:'Outfit',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+    --r:22px;
+    --shadow:0 18px 50px rgba(0,0,0,.14);
+  }
+  body{font-family:var(--body);background:var(--paper);color:var(--text);line-height:1.6;
+    overflow-x:hidden;padding-bottom:84px;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--gold);color:var(--ink)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.06;letter-spacing:-.01em}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+  .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;
+    background:linear-gradient(90deg,var(--gold),var(--accent));transform:scaleX(0);transform-origin:0 50%}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;
+    padding:12px 16px;transition:background .35s ease,box-shadow .35s ease,padding .35s ease}
+  .topbar.solid{background:rgba(8,51,68,.94);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25);padding:9px 16px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+  .mono{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+    border:1px solid rgba(246,196,83,.75);background:rgba(246,196,83,.12);color:var(--gold);
+    font-family:var(--head);font-size:17px;letter-spacing:.5px}
+  .bname{font-family:var(--head);font-size:16px;line-height:1.1;letter-spacing:.04em}
+  .bname small{display:block;font-family:var(--body);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold);opacity:.85;margin-top:2px;font-weight:600}
+  .mini-cta{text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink);background:var(--gold);padding:9px 15px;border-radius:999px;white-space:nowrap;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .25s ease}
+  .mini-cta:hover{transform:translateY(-2px)}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:94vh;min-height:94svh;display:flex;align-items:flex-end;
+    padding:110px 0 74px;color:#fff;overflow:hidden;isolation:isolate}
+  .hero-media{position:absolute;inset:0;z-index:-3;background:var(--ink)}
+  .hero-media img{width:100%;height:100%;object-fit:cover;animation:ken 22s ease-in-out infinite alternate}
+  @keyframes ken{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-8px)}}
+  .hero-shade{position:absolute;inset:0;z-index:-2;
+    background:linear-gradient(180deg,rgba(8,51,68,.55) 0%,rgba(8,51,68,.15) 32%,rgba(8,51,68,.86) 78%,var(--ink2) 100%)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none}
+  .g1{width:320px;height:320px;background:rgba(246,196,83,.30);top:-90px;right:-80px;animation:floaty 8s ease-in-out infinite}
+  .g2{width:280px;height:280px;background:rgba(14,116,144,.28);bottom:40px;left:-100px;animation:floaty 11s ease-in-out infinite reverse}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+  .hero-inner{position:relative;width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+  .kicker{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .kicker::before{content:"";width:38px;height:1px;background:var(--gold);display:block}
+  .hero h1{font-size:clamp(46px,13vw,78px);font-weight:700;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:600}
+  .hindi{font-family:'Tiro Devanagari Hindi',serif;font-size:clamp(17px,4.6vw,22px);color:rgba(255,255,255,.9);
+    margin-top:14px;letter-spacing:.01em}
+  .lead{max-width:520px;margin-top:14px;color:rgba(255,255,255,.78);font-size:15px;line-height:1.7}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 24px;border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none;
+    transition:transform .25s ease,box-shadow .25s ease;letter-spacing:.01em}
+  .btn:hover{transform:translateY(-3px)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),#ffe3a3);color:var(--ink);
+    box-shadow:0 14px 34px rgba(246,196,83,.32)}
+  .btn-gold::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;transform:skewX(-20deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.4s infinite}
+  @keyframes shine{0%{left:-80%}45%{left:130%}100%{left:130%}}
+  .btn-ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(8px)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .chip{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);padding:8px 14px;border-radius:999px;
+    border:1px solid rgba(246,196,83,.38);background:rgba(255,255,255,.07);backdrop-filter:blur(8px)}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:26px;height:44px;
+    border:1px solid rgba(255,255,255,.35);border-radius:999px;display:grid;place-items:center;text-decoration:none}
+  .scroll-hint span{width:3px;height:9px;border-radius:2px;background:var(--gold);animation:drop 1.8s ease-in-out infinite}
+  @keyframes drop{0%{transform:translateY(-7px);opacity:0}35%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+
+  /* ---------- TICKER ---------- */
+  .ticker{background:linear-gradient(90deg,#f6c453,#ffe3a3,#f6c453);color:var(--ink);overflow:hidden;
+    white-space:nowrap;padding:11px 0;font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+    border-top:1px solid rgba(0,0,0,.06)}
+  .ticker-track{display:inline-block;animation:tick 30s linear infinite}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- STATS ---------- */
+  .stats-band{position:relative;z-index:5;margin-top:-52px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--ink);border-radius:var(--r);
+    overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(246,196,83,.22)}
+  .stat{padding:20px 16px;text-align:center;background:rgba(255,255,255,.02)}
+  .snum{font-family:var(--head);font-size:clamp(28px,7vw,38px);font-weight:700;color:var(--gold);line-height:1}
+  .snum b{font-size:.62em;vertical-align:2px;font-family:var(--body);font-weight:700}
+  .slabel{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-top:7px}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:56px 0}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);
+    margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(14,116,144,.35),transparent)}
+  h2{font-size:clamp(30px,8.4vw,44px);margin-bottom:10px}
+  .sub{color:var(--muted);font-size:14.5px;max-width:560px}
+  .band{background:var(--ink);color:#fff}
+  .band h2{color:#fff}
+  .band .sub{color:rgba(255,255,255,.6)}
+  .band .eyebrow{color:var(--gold)}
+  .band .eyebrow::after{background:linear-gradient(90deg,rgba(246,196,83,.4),transparent)}
+  .band.paper2{background:var(--paper2);color:var(--text)}
+  .band.paper2 h2{color:var(--text)}
+  .band.paper2 .sub{color:var(--muted)}
+
+  /* ---------- CARDS ---------- */
+  .cards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px}
+  .card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.08);
+    display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease;position:relative}
+  .card:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.14)}
+  .cimg{position:relative;overflow:hidden;height:220px;background:var(--paper2)}
+  .cimg img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+  .card:hover .cimg img{transform:scale(1.07)}
+  .tag{position:absolute;top:12px;left:12px;background:rgba(8,51,68,.92);color:var(--gold);
+    font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;
+    border:1px solid rgba(246,196,83,.4);backdrop-filter:blur(6px)}
+  .cbody{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+  .card h3{font-size:23px;margin-bottom:5px}
+  .card .desc{color:var(--muted);font-size:13.5px;line-height:1.55;flex:1}
+  .prow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+  .price{font-family:var(--head);font-size:23px;font-weight:700;color:var(--ink)}
+  .price small{font-family:var(--body);font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .order-btn{text-decoration:none;background:var(--ink);color:var(--gold);font-size:12.5px;font-weight:700;
+    letter-spacing:.05em;text-transform:uppercase;padding:11px 17px;border-radius:999px;
+    transition:background .25s ease,color .25s ease,transform .25s ease;white-space:nowrap}
+  .order-btn:hover{background:var(--gold);color:var(--ink);transform:scale(1.04)}
+  .cards.compact{grid-template-columns:1fr 1fr;gap:12px}
+  .cards.compact .cimg{height:132px}
+  .cards.compact .cbody{padding:13px}
+  .cards.compact h3{font-size:16.5px;line-height:1.2}
+  .cards.compact .desc{font-size:11.5px}
+  .cards.compact .price{font-size:17px}
+  .cards.compact .order-btn{font-size:10px;padding:8px 12px}
+  .cards.compact .tag{font-size:8px;padding:4px 8px}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:135px;gap:10px;margin-top:26px}
+  .gallery figure{position:relative;overflow:hidden;border-radius:18px;cursor:pointer;background:rgba(255,255,255,.05)}
+  .gallery figure:first-child{grid-row:span 2}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.3,1),opacity .4s}
+  .gallery figure:hover img{transform:scale(1.09)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 11px;font-size:12px;font-weight:600;
+    color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.72));letter-spacing:.03em}
+
+  /* ---------- FEATURES ---------- */
+  .feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+  .feat{background:#fff;border-radius:18px;padding:20px 16px;box-shadow:0 10px 26px rgba(0,0,0,.06);
+    border-top:3px solid var(--gold);transition:transform .3s ease}
+  .feat:hover{transform:translateY(-5px)}
+  .feat .fno{font-family:var(--head);font-size:26px;color:rgba(14,116,144,.35);font-weight:700;line-height:1}
+  .feat b{display:block;font-size:15px;margin:8px 0 4px}
+  .feat span{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{display:grid;gap:12px;margin-top:24px}
+  .review{background:#fff;border-radius:18px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.07);position:relative}
+  .review .stars{color:#e0a52e;letter-spacing:3px;font-size:13px;margin-bottom:8px}
+  .review p{font-size:14.5px;line-height:1.65;color:var(--text)}
+  .review small{display:block;margin-top:10px;color:var(--muted);font-size:11.5px;letter-spacing:.04em}
+
+  /* ---------- CONTACT ---------- */
+  .contact-card{background:var(--ink);color:#fff;border-radius:var(--r);padding:24px;margin-top:20px;
+    box-shadow:var(--shadow);border:1px solid rgba(246,196,83,.2)}
+  .cline{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+  .cline:last-child{border-bottom:0}
+  .cline .ico{width:34px;height:34px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+    background:rgba(246,196,83,.12);color:var(--gold);font-size:15px}
+  .cline b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+  .cline div{color:rgba(255,255,255,.85);line-height:1.5}
+  .big-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .btn-line{background:transparent;border:1px solid rgba(8,51,68,.3);color:var(--ink)}
+  .btn-line:hover{background:rgba(8,51,68,.06)}
+
+  footer{padding:38px 18px 26px;text-align:center}
+  .credit{max-width:560px;margin:0 auto;color:var(--muted);font-size:12px;line-height:1.75}
+  .credit .mono{margin:0 auto 12px;border-color:rgba(14,116,144,.4);color:var(--accent);background:rgba(14,116,144,.07)}
+  .credit b{color:var(--text)}
+  .credit a{color:var(--accent);font-weight:700;text-decoration:none}
+
+  /* ---------- BOTTOM BAR ---------- */
+  .bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:75;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid rgba(0,0,0,.07)}
+  .bottom-bar a{flex:1;text-align:center;padding:14px;border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none;
+    transition:transform .2s ease}
+  .bottom-bar a:active{transform:scale(.97)}
+  .bb-call{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+  .bb-wa{background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;box-shadow:0 8px 22px rgba(18,140,74,.3)}
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(6,6,6,.92);backdrop-filter:blur(10px);
+    display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s ease;padding:20px}
+  .lightbox.open{opacity:1;pointer-events:auto}
+  .lightbox img{max-width:94vw;max-height:82vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .lb-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+    background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+  .d1{transition-delay:.09s}.d2{transition-delay:.18s}.d3{transition-delay:.27s}
+
+  @media (min-width:760px){
+    .hero{padding:130px 0 90px;min-height:88vh}
+    section{padding:72px 0}
+    .stats{grid-template-columns:repeat(4,1fr)}
+    .cards{grid-template-columns:1fr 1fr}
+    .cards.compact{grid-template-columns:repeat(3,1fr)}
+    .gallery{grid-template-columns:repeat(3,1fr);grid-auto-rows:190px}
+    .feats{grid-template-columns:repeat(4,1fr)}
+    .reviews{grid-template-columns:repeat(3,1fr)}
+    .lead{font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top">
+    <span class="mono">YC</span>
+    <span class="bname">Yamuna Cold Drinks<small>Soda &bull; Shake &bull; Juice</small></span>
+  </a>
+  <a class="mini-cta" href="https://wa.me/919999999999?text=Namaste%21%20Yamuna%20Cold%20Drinks%20se%20order%20karna%20hai.%20Aaj%20ka%20menu%20aur%20delivery%20bata%20dijiye." target="_blank" rel="noopener">Order Now</a>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-media"><img src="photos/hero.jpg" alt="Yamuna Cold Drinks"></div>
+  <div class="hero-shade"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="hero-inner">
+    <p class="kicker">GADCHIROLI &bull; THANDA &amp; TAZA</p>
+    <h1>Thandak jo<br><em>taza rakhe.</em></h1>
+    <p class="hindi">गर्मी में ठंडक, हर घूँट में</p>
+    <p class="lead">Lemon soda se thick milkshake tak — sab kuch thanda, sab kuch taza. Ghar baithe WhatsApp par order karo.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://wa.me/919999999999?text=Namaste%21%20Yamuna%20Cold%20Drinks%20se%20order%20karna%20hai.%20Aaj%20ka%20menu%20aur%20delivery%20bata%20dijiye." target="_blank" rel="noopener">WhatsApp par Order karo</a>
+      <a class="btn btn-ghost" href="#menu">Menu dekho</a>
+    </div>
+    <div class="chips"><span class="chip">&#8377;30 se shuru</span><span class="chip">Fresh juice</span><span class="chip">Parcel available</span></div>
+  </div>
+  <a class="scroll-hint" href="#about" aria-label="Neeche dekho"><span></span></a>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track">LEMON SODA &#8377;30 &nbsp;&bull;&nbsp; MASALA SODA &#8377;35 &nbsp;&bull;&nbsp; COLD COFFEE &#8377;60 &nbsp;&bull;&nbsp; MANGO SHAKE &#8377;70 &nbsp;&bull;&nbsp; FRESH JUICE &#8377;50 &nbsp;&bull;&nbsp; LEMON SODA &#8377;30 &nbsp;&bull;&nbsp; MASALA SODA &#8377;35 &nbsp;&bull;&nbsp; COLD COFFEE &#8377;60 &nbsp;&bull;&nbsp; MANGO SHAKE &#8377;70 &nbsp;&bull;&nbsp; FRESH JUICE &#8377;50 &nbsp;&bull;&nbsp; LEMON SODA &#8377;30 &nbsp;&bull;&nbsp; MASALA SODA &#8377;35 &nbsp;&bull;&nbsp; COLD COFFEE &#8377;60 &nbsp;&bull;&nbsp; MANGO SHAKE &#8377;70 &nbsp;&bull;&nbsp; FRESH JUICE &#8377;50 &nbsp;&bull;&nbsp; LEMON SODA &#8377;30 &nbsp;&bull;&nbsp; MASALA SODA &#8377;35 &nbsp;&bull;&nbsp; COLD COFFEE &#8377;60 &nbsp;&bull;&nbsp; MANGO SHAKE &#8377;70 &nbsp;&bull;&nbsp; FRESH JUICE &#8377;50 &nbsp;&bull;&nbsp; </div></div>
+
+<main>
+  <section class="stats-band" id="about">
+    <div class="wrap"><div class="stats reveal"><div class="stat"><div class="snum"><span class="num" data-to="8">0</span><b>+</b></div><div class="slabel">Saal ka thanda</div></div><div class="stat"><div class="snum"><span class="num" data-to="40">0</span><b>+</b></div><div class="slabel">Drinks</div></div><div class="stat"><div class="snum"><span class="num" data-to="500">0</span><b>+</b></div><div class="slabel">Roz ke glass</div></div><div class="stat"><div class="snum"><span class="num" data-to="47" data-dec="1">0</span><b>&#9733;</b></div><div class="slabel">Grahak Rating</div></div></div></div>
+  </section>
+
+  <section class="wrap" id="menu">
+    <p class="eyebrow reveal">MENU &amp; RATE</p>
+    <h2 class="reveal d1">Thanda Menu</h2>
+    <p class="sub reveal d1">Sab kuch order ke baad banta hai — bina ice-mix, asli fruit aur doodh se. Parcel packing me bhi thanda rehta hai.</p>
+    <div class="cards compact"><article class="card reveal"><div class="cimg"><span class="tag">BESTSELLER</span><img src="photos/lemon.jpg" alt="Lemon Soda" loading="lazy"></div><div class="cbody"><h3>Lemon Soda</h3><p class="desc">Namak, masala, extra thanda</p><div class="prow"><span class="price">&#8377;30 <small></small></span><a class="order-btn" href="https://wa.me/919999999999?text=Namaste%21%20Yamuna%20Cold%20Drinks%20se%20Lemon%20Soda%20order%20karna%20hai%20%28Rs%2030%29." target="_blank" rel="noopener">Order</a></div></div></article><article class="card reveal d1"><div class="cimg"><img src="photos/cola.jpg" alt="Masala Soda" loading="lazy"></div><div class="cbody"><h3>Masala Soda</h3><p class="desc">Teekha aur chatpata</p><div class="prow"><span class="price">&#8377;35 <small></small></span><a class="order-btn" href="https://wa.me/919999999999?text=Namaste%21%20Yamuna%20Cold%20Drinks%20se%20Masala%20Soda%20order%20karna%20hai%20%28Rs%2035%29." target="_blank" rel="noopener">Order</a></div></div></article><article class="card reveal d1"><div class="cimg"><img src="photos/milkshake.jpg" alt="Cold Coffee" loading="lazy"></div><div class="cbody"><h3>Cold Coffee</h3><p class="desc">Thick, creamy, chocolate touch</p><div class="prow"><span class="price">&#8377;60 <small></small></span><a class="order-btn" href="https://wa.me/919999999999?text=Namaste%21%20Yamuna%20Cold%20Drinks%20se%20Cold%20Coffee%20order%20karna%20hai%20%28Rs%2060%29." target="_blank" rel="noopener">Order</a></div></div></article><article class="card reveal d2"><div class="cimg"><span class="tag">POPULAR</span><img src="photos/hero.jpg" alt="Mango Shake" loading="lazy"></div><div class="cbody"><h3>Mango Shake</h3><p class="desc">Asli mango, bina essence</p><div class="prow"><span class="price">&#8377;70 <small></small></span><a class="order-btn" href="https://wa.me/919999999999?text=Namaste%21%20Yamuna%20Cold%20Drinks%20se%20Mango%20Shake%20order%20karna%20hai%20%28Rs%2070%29." target="_blank" rel="noopener">Order</a></div></div></article><article class="card reveal d2"><div class="cimg"><img src="photos/bottles.jpg" alt="Fresh Juice" loading="lazy"></div><div class="cbody"><h3>Fresh Juice</h3><p class="desc">Mausam ka fresh fruit</p><div class="prow"><span class="price">&#8377;50 <small></small></span><a class="order-btn" href="https://wa.me/919999999999?text=Namaste%21%20Yamuna%20Cold%20Drinks%20se%20Fresh%20Juice%20order%20karna%20hai%20%28Rs%2050%29." target="_blank" rel="noopener">Order</a></div></div></article><article class="card reveal d3"><div class="cimg"><img src="photos/glass.jpg" alt="Glass Bottle Drink" loading="lazy"></div><div class="cbody"><h3>Glass Bottle Drink</h3><p class="desc">Chilled, parcel me</p><div class="prow"><span class="price">&#8377;40 <small></small></span><a class="order-btn" href="https://wa.me/919999999999?text=Namaste%21%20Yamuna%20Cold%20Drinks%20se%20Glass%20Bottle%20drink%20order%20karna%20hai%20%28Rs%2040%29." target="_blank" rel="noopener">Order</a></div></div></article></div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <p class="eyebrow reveal">GALLERY</p>
+      <h2 class="reveal d1">Hamari Jhalak</h2>
+      <p class="sub reveal d1">Asal photos, asal jagah.</p>
+      <div class="gallery"><figure class="reveal"><img src="photos/hero.jpg" alt="Mango Shake" loading="lazy"><figcaption>Mango Shake</figcaption></figure><figure class="reveal d1"><img src="photos/bottles.jpg" alt="Fresh Juice" loading="lazy"><figcaption>Fresh Juice</figcaption></figure><figure class="reveal d1"><img src="photos/lemon.jpg" alt="Lemon Soda" loading="lazy"><figcaption>Lemon Soda</figcaption></figure><figure class="reveal d2"><img src="photos/milkshake.jpg" alt="Cold Coffee" loading="lazy"><figcaption>Cold Coffee</figcaption></figure><figure class="reveal d2"><img src="photos/cola.jpg" alt="Masala Soda" loading="lazy"><figcaption>Masala Soda</figcaption></figure><figure class="reveal d3"><img src="photos/glass.jpg" alt="Bottle Drink" loading="lazy"><figcaption>Bottle Drink</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="eyebrow reveal">KYUN YAMUNA</p>
+    <h2 class="reveal d1">Thanda bhi, saaf bhi</h2>
+    <div class="feats"><div class="feat reveal"><div class="fno">01</div><b>Bina ice-mix</b><span>Sirf asli doodh, fruit aur soda — koi ghatiya syrup nahi.</span></div><div class="feat reveal d1"><div class="fno">02</div><b>Fresh fruit</b><span>Juice mausam ke fresh fruit se, roz subah.</span></div><div class="feat reveal d1"><div class="fno">03</div><b>Parcel packing</b><span>Le jaane ke liye leak-proof packing, thanda rehta hai.</span></div><div class="feat reveal d2"><div class="fno">04</div><b>5 minute ready</b><span>Order karke 5 minute me glass taiyar.</span></div></div>
+  </section>
+
+  <section class="band paper2">
+    <div class="wrap">
+      <p class="eyebrow reveal">REVIEWS</p>
+      <h2 class="reveal d1">Grahak kya kehte hain</h2>
+      <p class="sub reveal d1">Garmi me thandak lene wale grahak.</p>
+      <div class="reviews"><div class="review reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Mango shake me asli mango ka swaad hai. Bache isi ke liye rote hain.&rdquo;</p><small>&mdash; Rekha Madavi, Gadchiroli</small></div><div class="review reveal d1"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Lemon soda bilkul dukaan jaisa — masala perfect. Ghar tak parcel bhi aa gaya.&rdquo;</p><small>&mdash; Sagar Kamdi, Gadchiroli</small></div><div class="review reveal d2"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Cold coffee thick aur creamy. 60 rupaye me itna achha, kahin nahi milta.&rdquo;</p><small>&mdash; Nikita U., Armori</small></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact">
+    <p class="eyebrow reveal">CONTACT</p>
+    <h2 class="reveal d1">Aaj kya piyoge?</h2>
+    <div class="contact-card reveal d1">
+      <div class="cline"><div class="ico">&#128205;</div><div><b>Pata</b>Gandhi Chowk, Main Road,<br>Gadchiroli, Maharashtra 442605</div></div>
+      <div class="cline"><div class="ico">&#128337;</div><div><b>Samay</b>Roz &bull; 10:00 AM &ndash; 10:00 PM<br>Garmi me raat 11 baje tak</div></div>
+      <div class="cline"><div class="ico">&#128222;</div><div><b>Phone</b>99999 99999</div></div>
+      <div class="cline"><div class="ico">&#128172;</div><div><b>WhatsApp</b>99999 99999</div></div>
+    </div>
+    <div class="big-cta reveal d2">
+      <a class="btn btn-gold" href="https://wa.me/919999999999?text=Namaste%21%20Yamuna%20Cold%20Drinks%20se%20order%20karna%20hai.%20Kripya%20menu%20aur%20parcel%20ki%20jaankari%20bata%20dijiye." target="_blank" rel="noopener">WhatsApp par message karo</a>
+      <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Yamuna+Cold+Drinks+Gadchiroli" target="_blank" rel="noopener">Google Maps par dekho</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="credit">
+    <span class="mono">AW</span>
+    <p><b>Yamuna Cold Drinks</b> — thandak jo taza rakhe.<br>
+    Ye website demo hai. Asal naam, number aur photos client ke lagenge.<br>
+    Demo by <a href="https://www.instagram.com/apnawebsitewala/" target="_blank" rel="noopener">@apnawebsitewala</a></p>
+  </div>
+</footer>
+
+<div class="bottom-bar">
+  <a class="bb-call" href="tel:+919999999999">&#128222; Call</a>
+  <a class="bb-wa" href="https://wa.me/919999999999?text=Namaste%21%20Yamuna%20Cold%20Drinks%20se%20order%20karna%20hai.%20Kripya%20menu%20aur%20parcel%20ki%20jaankari%20bata%20dijiye." target="_blank" rel="noopener">&#128172; WhatsApp</a>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" aria-label="Band karo">&#10005;</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  var topbar=document.getElementById('topbar');
+  function y(){return window.pageYOffset||document.documentElement.scrollTop||0;}
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?y()/max:0;
+    if(bar)bar.style.transform='scaleX('+p+')';
+    if(topbar)topbar.classList.toggle('solid',y()>420);
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  var co=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target,to=parseInt(el.getAttribute('data-to')||'0',10),
+          dec=el.getAttribute('data-dec'),t0=null;
+      function step(ts){
+        if(!t0)t0=ts;
+        var k=Math.min(1,(ts-t0)/1500);
+        var v=Math.round(to*(1-Math.pow(1-k,3)));
+        el.textContent=dec?(v/10).toFixed(1):v;
+        if(k<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);co.unobserve(el);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('.num').forEach(function(el){co.observe(el);});
+
+  var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+  document.querySelectorAll('.gallery figure').forEach(function(f){
+    f.addEventListener('click',function(){
+      var im=f.querySelector('img');if(!im)return;
+      lbImg.src=im.getAttribute('src');lb.classList.add('open');
+    });
+  });
+  if(lb){lb.addEventListener('click',function(){lb.classList.remove('open');});}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb)lb.classList.remove('open');});
+})();
+</script>
+</body>
+</html>
